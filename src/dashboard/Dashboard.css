@@ -1,0 +1,885 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+.login-page {
+    min-height: 620px;
+    padding: 64px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 250, 244, .35), transparent 28%),
+        #87b88e;
+    font-family: "Lato", Arial, sans-serif;
+}
+
+.login-shell {
+    width: min(100%, 1000px);
+    min-height: 540px;
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+    overflow: hidden;
+    border: 1px solid rgba(69, 85, 65, .12);
+    border-radius: 22px;
+    background: #fffaf4;
+    box-shadow: 0 22px 65px rgba(38, 59, 43, .18);
+}
+
+/* Lijeva, uvodna strana */
+.login-intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 58px 48px;
+    color: #fffaf4;
+    background: #35483b;
+}
+
+.login-intro::before,
+.login-intro::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(239, 195, 166, .2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-intro::before {
+    width: 340px;
+    height: 340px;
+    right: -175px;
+    top: -125px;
+}
+
+.login-intro::after {
+    width: 250px;
+    height: 250px;
+    right: -125px;
+    top: -80px;
+}
+
+.login-eyebrow,
+.login-kicker {
+    color: #efc3a6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+}
+
+.login-intro h1 {
+    position: relative;
+    z-index: 1;
+    margin: 17px 0 18px;
+    color: #fffaf4;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(35px, 4vw, 49px);
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+.login-intro > p:not(.login-side-note) {
+    max-width: 340px;
+    margin: 0;
+    color: rgba(255, 250, 244, .78);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.login-decoration {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin-top: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(239, 195, 166, .65);
+    border-radius: 50% 50% 50% 13%;
+    background: #efc3a6;
+    transform: rotate(-7deg);
+}
+
+.login-decoration span {
+    color: #35483b;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 54px;
+    font-weight: 800;
+    transform: rotate(7deg);
+}
+
+.login-decoration i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fffaf4;
+}
+
+.login-decoration i:nth-of-type(1) { top: 18px; right: 19px; }
+.login-decoration i:nth-of-type(2) { bottom: 22px; left: 18px; width: 5px; height: 5px; }
+.login-decoration i:nth-of-type(3) { top: 34px; left: 17px; width: 4px; height: 4px; }
+
+.login-side-note {
+    margin: 20px 0 0;
+    color: rgba(255, 250, 244, .62);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* Desna strana s obrascem */
+.login-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 58px 66px;
+    background: #fffaf4;
+}
+
+.login-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 34px;
+}
+
+.login-small-mark {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50% 50% 50% 13%;
+    background: #35483b;
+    color: #fffaf4;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    transform: rotate(-7deg);
+}
+
+.login-form-heading h2 {
+    margin: 5px 0 3px;
+    color: #35483b;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+.login-form-heading p {
+    margin: 0;
+    color: #7b8175;
+    font-size: 12px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form > label,
+.login-password-label label {
+    margin-bottom: 9px;
+    color: #455541;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.login-form input[type="email"],
+.login-password-field input {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border: 1px solid #e5ded3;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #302e29;
+    font: 14px "Lato", Arial, sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-form input[type="email"]:focus,
+.login-password-field input:focus {
+    border-color: #78866b;
+    box-shadow: 0 0 0 3px rgba(120, 134, 107, .13);
+}
+
+.login-form input::placeholder {
+    color: #aaa99f;
+}
+
+.login-password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.login-password-label a,
+.login-register a {
+    color: #a95f42;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.login-password-label a:hover,
+.login-register a:hover {
+    color: #7d432f;
+    text-decoration: underline;
+}
+
+.login-password-field {
+    position: relative;
+}
+
+.login-password-field input {
+    padding-right: 78px;
+}
+
+.login-show-password {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: #78866b;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0 25px;
+    color: #73786d;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.login-remember input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #455541;
+}
+
+.login-submit {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #455541;
+    color: #fffaf4;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.login-submit span {
+    color: #efc3a6;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+    background: #35483b;
+    box-shadow: 0 8px 18px rgba(53, 72, 59, .17);
+}
+
+.login-message {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border-left: 3px solid #78866b;
+    border-radius: 4px;
+    background: #eef2e9;
+    color: #455541;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.login-register {
+    margin-top: 25px;
+    color: #85877d;
+    font-size: 12px;
+    text-align: center;
+}
+
+.login-form-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 38px;
+    padding-top: 17px;
+    border-top: 1px solid #eee6dc;
+    color: #8a897b;
+    font-size: 9px;
+}
+
+.login-form-footer span:last-child {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* Tablet i mobiteli */
+@media (max-width: 760px) {
+    .login-page {
+        min-height: auto;
+        padding: 35px 17px 45px;
+    }
+
+    .login-shell {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+        border-radius: 17px;
+    }
+
+    .login-intro {
+        min-height: 245px;
+        padding: 35px 30px;
+    }
+
+    .login-intro h1 {
+        margin: 11px 0;
+        font-size: 34px;
+    }
+
+    .login-intro > p:not(.login-side-note) {
+        max-width: 390px;
+        font-size: 13px;
+    }
+
+    .login-decoration {
+        position: absolute;
+        right: 30px;
+        bottom: 28px;
+        width: 72px;
+        height: 72px;
+        margin: 0;
+        opacity: .95;
+    }
+
+    .login-decoration span {
+        font-size: 39px;
+    }
+
+    .login-side-note {
+        display: none;
+    }
+
+    .login-form-panel {
+        padding: 37px 30px 30px;
+    }
+
+    .login-form-heading {
+        margin-bottom: 27px;
+    }
+
+    .login-form-heading h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 390px) {
+    .login-intro {
+        padding: 30px 23px;
+    }
+
+    .login-decoration {
+        right: 19px;
+        bottom: 24px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .login-decoration span {
+        font-size: 32px;
+    }
+
+    .login-form-panel {
+        padding: 30px 22px 25px;
+    }
+
+    .login-password-label {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+.login-form .login-name-input {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    margin-bottom: 18px;
+    border: 1px solid #e5ded3;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #302e29;
+    font: 14px "Lato", Arial, sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-form .login-name-input:focus {
+    border-color: #78866b;
+    box-shadow: 0 0 0 3px rgba(120, 134, 107, .13);
+}
+
+.registration-form-panel {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.registration-terms a {
+    color: #A95F42;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.registration-terms a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   MOJ PROFIL — Žlica & začin
+========================================== */
+
+.profile-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    background: #87b88e;
+    color: #302e29;
+    font-family: "Lato", Arial, sans-serif;
+}
+
+.profile-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 45px 55px;
+    border-radius: 24px;
+    background: #fffaf4;
+    box-shadow: 0 15px 45px rgba(53, 72, 59, 0.13);
+}
+
+/* NASLOV */
+
+.profile-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.profile-kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #78866b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.profile-header h1 {
+    margin: 0 0 12px;
+    color: #455541;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.profile-header p {
+    margin: 0;
+    color: #7b7a70;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* PROFILNA SLIKA */
+
+.profile-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+    padding: 25px;
+    border-radius: 16px;
+    background: #f7f1e5;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 4px solid #fffaf4;
+    border-radius: 50%;
+    background: #78866b;
+    box-shadow: 0 4px 14px rgba(53, 72, 59, 0.12);
+}
+
+.profile-avatar > span {
+    color: #fffaf4;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar-actions {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-image-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background: #455541;
+    color: #fffaf4;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.profile-image-button:hover {
+    background: #78866b;
+    transform: translateY(-1px);
+}
+
+.profile-remove-image {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #a95f42;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-remove-image:hover {
+    color: #7d432f;
+    text-decoration: underline;
+}
+
+.profile-avatar-actions p {
+    margin: 0;
+    color: #8a897b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* NASLOVI SEKCIJA */
+
+.profile-section-heading {
+    margin-bottom: 22px;
+}
+
+.profile-section-heading h2 {
+    margin: 0 0 8px;
+    color: #455541;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.profile-section-heading p {
+    margin: 0;
+    color: #858277;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-password-heading {
+    margin-top: 38px;
+}
+
+/* OBRAZAC */
+
+.profile-form {
+    width: 100%;
+}
+
+.profile-fields-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.profile-field label {
+    margin-bottom: 9px;
+    color: #455541;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-field input {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border: 1px solid #e5ded3;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #302e29;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-field input::placeholder {
+    color: #b0ada3;
+}
+
+.profile-field input:focus {
+    border-color: #78866b;
+    box-shadow: 0 0 0 3px rgba(120, 134, 107, 0.13);
+}
+
+.profile-field small {
+    margin-top: 8px;
+    color: #858277;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* POLJE LOZINKE */
+
+.profile-password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-password-field input {
+    padding-right: 80px;
+}
+
+.profile-password-field button {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #78866b;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.profile-password-field button:hover {
+    color: #455541;
+}
+
+/* PORUKE */
+
+.profile-form .alert {
+    margin: 5px 0 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* GUMBI */
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.profile-save-button,
+.profile-cancel-button {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-save-button {
+    border: 1px solid #455541;
+    background: #455541;
+    color: #fffaf4;
+}
+
+.profile-save-button:hover {
+    border-color: #78866b;
+    background: #78866b;
+    transform: translateY(-1px);
+}
+
+.profile-cancel-button {
+    border: 1px solid #dcd4c7;
+    background: transparent;
+    color: #657568;
+}
+
+.profile-cancel-button:hover {
+    border-color: #78866b;
+    background: #f7f1e5;
+}
+
+/* POVRATAK */
+
+.profile-back {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #eadfd4;
+    text-align: center;
+}
+
+.profile-back a {
+    color: #a95f42;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.profile-back a:hover {
+    color: #7d432f;
+}
+
+/* RESPONSIVE — TABLETI */
+
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 35px 16px;
+    }
+
+    .profile-container {
+        padding: 35px 28px;
+    }
+
+    .profile-header h1 {
+        font-size: 34px;
+    }
+
+    .profile-avatar {
+        width: 95px;
+        height: 95px;
+    }
+
+    .profile-avatar > span {
+        font-size: 40px;
+    }
+
+    .profile-section-heading h2 {
+        font-size: 22px;
+    }
+}
+
+/* RESPONSIVE — MOBITELI */
+
+@media (max-width: 500px) {
+    .profile-page {
+        padding: 22px 12px;
+    }
+
+    .profile-container {
+        padding: 28px 18px;
+        border-radius: 17px;
+    }
+
+    .profile-header {
+        margin-bottom: 27px;
+    }
+
+    .profile-header h1 {
+        font-size: 30px;
+    }
+
+    .profile-header p {
+        font-size: 14px;
+    }
+
+    .profile-avatar-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+        padding: 22px 15px;
+    }
+
+    .profile-avatar-actions {
+        align-items: center;
+    }
+
+    .profile-fields-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .profile-field {
+        margin-bottom: 19px;
+    }
+
+    .profile-password-heading {
+        margin-top: 28px;
+    }
+
+    .profile-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-save-button,
+    .profile-cancel-button {
+        width: 100%;
+    }
+}
+
+/* SMANJENO KRETANJE */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

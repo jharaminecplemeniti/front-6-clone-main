@@ -1,0 +1,440 @@
+
+/* =========================================================
+   RECEPTI — ŽLICA & ZAČIN
+   Boje: krem, breskva i kaduljasto zelena
+   Fontovi: Playfair Display + Lato
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+/* BOJE */
+
+:root {
+    --recipe-peach: #f2c9ad;
+    --recipe-peach-light: #fbede3;
+    --recipe-cream: #fffaf4;
+    --recipe-sage: #78866b;
+    --recipe-sage-dark: #455541;
+    --recipe-ink: #302e29;
+    --recipe-muted: #817b72;
+    --recipe-line: #eadfd4;
+    --recipe-white: #ffffff;
+}
+
+/* GLAVNI KONTEJNER */
+
+.container:has(> h1.display-4) {
+    width: min(1160px, calc(100% - 40px));
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 28px 0 90px;
+    color: var(--recipe-ink);
+    font-family: "Lato", Arial, sans-serif;
+}
+
+/* NASLOVNA ZONA */
+
+.container:has(> h1.display-4) > h1.display-4 {
+    position: relative;
+    margin: 0 0 42px !important;
+    padding: 52px 20px 46px !important;
+    border-radius: 0 0 34px 34px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.65), transparent 25%),
+        linear-gradient(135deg, var(--recipe-peach-light), #f7dfcf);
+    color: var(--recipe-sage-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(43px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    line-height: 1.08;
+}
+
+.container:has(> h1.display-4) > h1.display-4::after {
+    content: "PRONAĐI SVOJE NOVO OMILJENO MJESTO";
+    display: block;
+    margin-top: 16px;
+    color: var(--recipe-sage);
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+}
+
+/* FILTERI */
+
+.container:has(> h1.display-4) > .row:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 0 34px;
+}
+
+.container:has(> h1.display-4) > .row:first-of-type > [class*="col-"] {
+    width: auto;
+    flex: 0 1 270px;
+    padding: 0;
+}
+
+/* PADAJUĆI IZBORNIK KATEGORIJA */
+
+.recipe-category-select,
+.recipe-tag-select {
+    position: relative;
+    width: 100%;
+    min-width: 230px;
+}
+
+.recipe-category-select-button {
+    display: flex;
+    width: 100%;
+    min-height: 45px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border: 1px solid #A2B5A5;
+    border-radius: 7px;
+    color: #35483B;
+    background: #F7F1E5;
+    font-family: "Lato", sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.recipe-category-select-button:hover {
+    border-color: #35483B;
+}
+
+.category-arrow {
+    transition: transform .2s ease;
+}
+
+.category-arrow.open {
+    transform: rotate(180deg);
+}
+
+.recipe-category-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid rgba(53, 72, 59, .15);
+    border-radius: 9px;
+    background: #F7F1E5;
+    box-shadow: 0 10px 25px rgba(53, 72, 59, .16);
+}
+
+.recipe-category-option {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 5px;
+    color: #35483B;
+    background: transparent;
+    font-family: "Lato", sans-serif;
+    font-size: .95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.recipe-category-option.main {
+    font-weight: 700;
+}
+
+.recipe-category-option.sub {
+    padding-left: 30px;
+    color: #657568;
+    font-size: .9rem;
+}
+
+.recipe-category-option:hover,
+.recipe-category-option.active {
+    color: #A95F42;
+    background: #EEE6D6;
+}
+
+.recipe-category-option.active {
+    font-weight: 800;
+}
+
+.recipe-category-group {
+    display: flex;
+    flex-direction: column;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(53, 72, 59, .08);
+}
+
+/* PADAJUĆI IZBORNIK OZNAKA */
+
+.recipe-tag-select {
+    display: block;
+}
+
+.recipe-tag-select-input {
+    display: block;
+    width: 100%;
+    min-width: 230px;
+    min-height: 45px;
+    box-sizing: border-box;
+    padding: 10px 40px 10px 15px;
+    border: 1px solid #A2B5A5;
+    border-radius: 7px;
+    color: #35483B;
+    background-color: #F7F1E5;
+    font-family: "Lato", sans-serif;
+    font-size: 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.recipe-tag-select-input:hover {
+    border-color: #35483B;
+}
+
+.recipe-tag-select-input:focus {
+    outline: none;
+    border-color: #35483B;
+    box-shadow: 0 0 0 3px rgba(53, 72, 59, .12);
+}
+
+.recipe-tag-select-input option {
+    color: #35483B;
+    background-color: #F7F1E5;
+}
+
+.recipe-tag-arrow {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: #35483B;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+/* MREŽA KARTICA RECEPATA */
+
+.container:has(> h1.display-4) > .row:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: 0;
+}
+
+.container:has(> h1.display-4) > .row:nth-of-type(2) > [class*="col-"] {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border: 1px solid var(--recipe-line);
+    border-radius: 16px;
+    background: var(--recipe-white);
+    box-shadow: 0 8px 24px rgba(69, 85, 65, .055);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+/* DEKORATIVNI ELEMENT KARTICE */
+
+.container:has(> h1.display-4) > .row:nth-of-type(2) > [class*="col-"]::before {
+    content: "✳";
+    position: absolute;
+    top: 17px;
+    right: 18px;
+    z-index: 2;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--recipe-peach-light);
+    color: var(--recipe-sage-dark);
+    font-size: 17px;
+}
+
+.container:has(> h1.display-4) > .row:nth-of-type(2) > [class*="col-"]:hover {
+    transform: translateY(-6px);
+    border-color: #d8c5b5;
+    box-shadow: 0 17px 36px rgba(69, 85, 65, .13);
+}
+
+/* POZADINSKA SLIKA KARTICE */
+
+.recipe-card {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: #F7F1E5;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(53, 72, 59, .2);
+}
+
+/* PREKRIVNI SLOJ KARTICE */
+
+.recipe-card-overlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    background: linear-gradient(
+        90deg,
+        rgba(247, 241, 229, .95) 0%,
+        rgba(247, 241, 229, .82) 55%,
+        rgba(247, 241, 229, .15) 100%
+    );
+}
+
+/* NAZIV RECEPTA */
+
+.container:has(> h1.display-4) .row:nth-of-type(2) h2 {
+    width: 100%;
+    margin: 0;
+    padding: 25px 24px 17px;
+    color: var(--recipe-sage-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -.45px;
+}
+
+/* GUMB ZA OTVARANJE RECEPTA */
+
+.container:has(> h1.display-4) .row:nth-of-type(2) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: auto 24px 24px;
+    padding: 12px 17px;
+    border: 1px solid var(--recipe-sage-dark);
+    border-radius: 28px;
+    background: var(--recipe-sage-dark);
+    color: var(--recipe-white);
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.container:has(> h1.display-4) .row:nth-of-type(2) a::after {
+    content: "↗";
+    color: var(--recipe-peach);
+    font-size: 16px;
+}
+
+.container:has(> h1.display-4) .row:nth-of-type(2) a:hover {
+    transform: translateY(-2px);
+    background: transparent;
+    color: var(--recipe-sage-dark);
+}
+
+.container:has(> h1.display-4) .row:nth-of-type(2) a:hover::after {
+    color: var(--recipe-sage);
+}
+
+/* PRAZAN REZULTAT */
+
+.container:has(> h1.display-4) > .row:nth-of-type(2):empty::before {
+    content: "Trenutačno nema rezultata za odabrane filtre.";
+    grid-column: 1 / -1;
+    padding: 48px 20px;
+    border: 1px dashed var(--recipe-line);
+    border-radius: 14px;
+    background: var(--recipe-cream);
+    color: var(--recipe-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .container:has(> h1.display-4) > .row:nth-of-type(2) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBITEL */
+
+@media (max-width: 600px) {
+    .container:has(> h1.display-4) {
+        width: calc(100% - 30px);
+        padding-top: 14px;
+        padding-bottom: 58px;
+    }
+
+    .container:has(> h1.display-4) > h1.display-4 {
+        margin-bottom: 28px !important;
+        padding: 39px 15px 34px !important;
+        border-radius: 0 0 25px 25px;
+        font-size: 45px;
+    }
+
+    .container:has(> h1.display-4) > h1.display-4::after {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .container:has(> h1.display-4) > .row:first-of-type {
+        gap: 10px;
+        margin-bottom: 26px;
+    }
+
+    .container:has(> h1.display-4) > .row:first-of-type > [class*="col-"] {
+        flex: 1 1 100%;
+    }
+
+    .container:has(> h1.display-4) > .row:nth-of-type(2) {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .container:has(> h1.display-4) .row:nth-of-type(2) h2 {
+        padding: 22px 21px 16px;
+        font-size: 23px;
+    }
+
+    .container:has(> h1.display-4) .row:nth-of-type(2) a {
+        margin: auto 21px 21px;
+    }
+}
+
+/* PRISTUPAČNOST */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

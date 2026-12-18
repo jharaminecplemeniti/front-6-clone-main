@@ -1,0 +1,471 @@
+
+/* HEADER — Žlica & začin */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --header-apricot: #efc3a6;
+  --header-apricot-light: #fbede3;
+  --header-cream: #fffaf4;
+  --header-sage: #78866b;
+  --header-sage-dark: #455541;
+  --header-ink: #302e29;
+  --header-line: #eadfd4;
+}
+
+/* HEADER */
+
+.recipe-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 250, 244, .96);
+  border-bottom: 1px solid rgba(120, 134, 107, .16);
+  box-shadow: 0 4px 18px rgba(69, 85, 65, .045);
+  backdrop-filter: blur(14px);
+}
+
+.recipe-navbar {
+  width: 100%;
+}
+
+.recipe-nav-container {
+  width: min(1160px, calc(100% - 44px));
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+/* LOGO */
+
+.recipe-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px;
+  flex-shrink: 0;
+  color: var(--header-ink);
+  text-decoration: none;
+}
+
+.recipe-brand:hover {
+  color: var(--header-ink);
+}
+
+.recipe-brand-mark {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 50% 50% 50% 13%;
+  background: var(--header-sage-dark);
+  color: var(--header-cream);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  transform: rotate(-7deg);
+}
+
+.recipe-brand-name {
+  display: flex;
+  flex-direction: column;
+  color: var(--header-sage-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.6px;
+  line-height: 1.05;
+}
+
+.recipe-brand-name > span {
+  color: var(--header-sage);
+}
+
+.recipe-brand-name small {
+  margin-top: 5px;
+  color: #8a897b;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* GLAVNA NAVIGACIJA */
+
+.recipe-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.recipe-nav-link {
+  position: relative;
+  padding: 9px 0;
+  color: #6e7064;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.recipe-nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--header-sage);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+
+.recipe-nav-link:hover,
+.recipe-nav-link.active {
+  color: var(--header-sage-dark);
+}
+
+.recipe-nav-link:hover::after,
+.recipe-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* CSS STRELICA PADAJUĆIH IZBORNIKA */
+
+.dropdown-arrow {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: center;
+  transition: transform .25s ease;
+  flex-shrink: 0;
+  position: relative;
+  top: -2px;
+}
+
+/* IZBORNIK RECEPTI */
+
+.recipe-dropdown {
+  position: relative;
+}
+
+.recipe-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.recipe-dropdown:hover .dropdown-arrow {
+  transform: rotate(225deg);
+}
+
+.recipe-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  width: 245px;
+  padding: 12px;
+  border: 1px solid rgba(53, 72, 59, .12);
+  border-radius: 10px;
+  background: #F7F1E5;
+  box-shadow: 0 12px 30px rgba(35, 55, 40, .18);
+}
+
+.recipe-dropdown:hover .recipe-dropdown-menu,
+.recipe-dropdown:focus-within .recipe-dropdown-menu {
+  display: block;
+}
+
+.recipe-dropdown-group {
+  padding: 7px 5px;
+}
+
+.recipe-dropdown-main {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: #35483B;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.recipe-dropdown-main:hover {
+  color: #A95F42;
+  background: #EEE6D6;
+}
+
+.recipe-dropdown-subcategories {
+  display: flex;
+  flex-direction: column;
+  margin: 3px 0 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid #D98B65;
+}
+
+.recipe-dropdown-subcategories a {
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: #657568;
+  font-size: .9rem;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.recipe-dropdown-subcategories a:hover {
+  padding-left: 13px;
+  color: #A95F42;
+  background: #EEE6D6;
+}
+
+.recipe-dropdown-divider {
+  height: 1px;
+  margin: 8px 4px;
+  background: rgba(53, 72, 59, .15);
+}
+
+.recipe-dropdown-all {
+  display: block;
+  padding: 9px;
+  color: #A95F42;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recipe-dropdown-all:hover {
+  color: #7D432F;
+}
+
+/* IZBORNIK PRIJAVA / REGISTRACIJA */
+
+.account-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.account-dropdown-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--header-sage-dark);
+  color: var(--header-cream);
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.account-dropdown-button:hover {
+  background: var(--header-sage);
+}
+
+/* ROTACIJA STRELICE RAČUNA */
+
+.account-dropdown.is-open .dropdown-arrow {
+  transform: rotate(225deg);
+}
+
+.account-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 170px;
+  padding: 8px;
+  border: 1px solid var(--header-line);
+  border-radius: 10px;
+  background: var(--header-cream);
+  box-shadow: 0 8px 24px rgba(48, 46, 41, .12);
+}
+
+.account-dropdown.is-open .account-dropdown-menu {
+  display: block;
+}
+
+.account-dropdown-menu a {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 6px;
+  color: var(--header-ink);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.account-dropdown-menu a:hover {
+  background: var(--header-apricot-light);
+  color: var(--header-sage-dark);
+}
+
+/* MOBILNI HAMBURGER GUMB */
+
+.recipe-menu-toggle {
+  display: none;
+  width: 43px;
+  height: 43px;
+  padding: 11px;
+  border: 1px solid var(--header-line);
+  border-radius: 50%;
+  background: var(--header-cream);
+  cursor: pointer;
+}
+
+.recipe-menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  margin: 4px auto;
+  border-radius: 2px;
+  background: var(--header-sage-dark);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.recipe-menu-toggle.is-open span:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.recipe-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.recipe-menu-toggle.is-open span:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* TABLET I MOBITELI */
+
+@media (max-width: 760px) {
+  .recipe-nav-container {
+    width: calc(100% - 32px);
+    min-height: 72px;
+    gap: 12px;
+  }
+
+  .recipe-brand-mark {
+    width: 39px;
+    height: 39px;
+    font-size: 23px;
+  }
+
+  .recipe-brand-name {
+    font-size: 19px;
+  }
+
+  .recipe-menu-toggle {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .recipe-nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px 22px 22px;
+    border-bottom: 1px solid var(--header-line);
+    background: var(--header-cream);
+    box-shadow: 0 15px 22px rgba(69, 85, 65, .08);
+  }
+
+  .recipe-nav-menu.is-open {
+    display: flex;
+  }
+
+  .recipe-nav-link {
+    padding: 12px 5px;
+    font-size: 14px;
+  }
+
+  .recipe-nav-link::after {
+    display: none;
+  }
+
+  .recipe-nav-link.active {
+    color: var(--header-sage);
+  }
+
+  /* MOBILNI PODIZBORNIK RECEPTI */
+
+  .recipe-dropdown {
+    width: 100%;
+  }
+
+  .recipe-dropdown-trigger {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .recipe-dropdown-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    margin: 5px 0 12px;
+    padding: 8px;
+    border: none;
+    border-left: 2px solid #D98B65;
+    border-radius: 0;
+    background: rgba(247, 241, 229, .65);
+    box-shadow: none;
+  }
+
+  .recipe-dropdown.submenu-open .recipe-dropdown-menu {
+    display: block;
+  }
+
+  /* ROTACIJA STRELICA NA MOBITELU */
+
+  .recipe-dropdown.submenu-open .dropdown-arrow {
+    transform: rotate(225deg);
+  }
+
+  /* MOBILNI IZBORNIK RAČUNA */
+
+  .account-dropdown {
+    width: 100%;
+  }
+
+  .account-dropdown-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .account-dropdown-menu {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+
+/* PRISTUPAČNOST */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
