@@ -57,6 +57,7 @@ function App() {
           <Route path="/prijava" element={<Prijava />} />
           <Route path="/registracija" element={<Registracija />} />
           <Route path="/profil" element={<Profil />} />
+          <Route path="/josip-plemeniti-haraminec" element={<Page pageID="234" />} />
         </Routes>
 
         <Footer />
